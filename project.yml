@@ -1,0 +1,84 @@
+name: CodexMeter
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  CodexMeter:
+    type: application
+    platform: iOS
+    sources:
+      - iPhone
+      - Shared/Models.swift
+      - Shared/QuotaClient.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CodexMeter
+        INFOPLIST_KEY_CFBundleDisplayName: Codex Meter
+    info:
+      path: iPhone/Info.plist
+      properties:
+        CFBundleDisplayName: Codex Meter
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: 用于连接你 Mac 上的 Codex Meter 额度中继。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    dependencies:
+      - target: CodexMeterWatchApp
+        embed: true
+
+  CodexMeterWatchApp:
+    type: application
+    platform: watchOS
+    sources:
+      - WatchApp
+      - Shared/Models.swift
+      - Shared/QuotaClient.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CodexMeter.watchkitapp
+        CODE_SIGN_ENTITLEMENTS: WatchApp/CodexMeterWatchApp.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: Codex Meter
+    info:
+      path: WatchApp/Info.plist
+      properties:
+        CFBundleDisplayName: Codex Meter
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.example.CodexMeter
+        NSLocalNetworkUsageDescription: 用于连接你 Mac 上的 Codex Meter 额度中继。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    dependencies:
+      - target: CodexMeterWidgetExtension
+
+  CodexMeterWidgetExtension:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - Widget
+      - Shared/Models.swift
+      - Shared/QuotaClient.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CodexMeter.watchkitapp.widget
+        CODE_SIGN_ENTITLEMENTS: Widget/CodexMeterWidgetExtension.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Codex Meter
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSLocalNetworkUsageDescription: 用于连接你 Mac 上的 Codex Meter 额度中继。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
